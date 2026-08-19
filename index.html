@@ -1,0 +1,298 @@
+<title>Resonance Drift Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --surface-line: #e4e7ef;
+    --text: #12141c;
+    --muted: #5b6272;
+    --faint: #9aa0b1;
+    --cyan: #0891a0;
+    --cyan-glow: rgba(8, 145, 160, 0.12);
+    --pink: #c22f92;
+    --code-bg: #eef0f6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #04050c;
+      --surface: #0a0b16;
+      --surface-line: rgba(238, 242, 255, 0.1);
+      --text: #eef2ff;
+      --muted: rgba(238, 242, 255, 0.62);
+      --faint: rgba(238, 242, 255, 0.4);
+      --cyan: #78f4ff;
+      --cyan-glow: rgba(120, 244, 255, 0.1);
+      --pink: #ff5cd8;
+      --code-bg: rgba(255, 255, 255, 0.06);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #04050c;
+    --surface: #0a0b16;
+    --surface-line: rgba(238, 242, 255, 0.1);
+    --text: #eef2ff;
+    --muted: rgba(238, 242, 255, 0.62);
+    --faint: rgba(238, 242, 255, 0.4);
+    --cyan: #78f4ff;
+    --cyan-glow: rgba(120, 244, 255, 0.1);
+    --pink: #ff5cd8;
+    --code-bg: rgba(255, 255, 255, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 72px 24px 96px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+
+  .mark {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background:
+      radial-gradient(circle at 62% 60%, #fff 0 14%, transparent 15%),
+      linear-gradient(160deg, var(--cyan), var(--pink) 130%);
+    box-shadow: 0 0 0 1px var(--surface-line), 0 6px 20px var(--cyan-glow);
+  }
+
+  .brand-name {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 21px;
+    letter-spacing: 0.01em;
+  }
+  .brand-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  h1 {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    font-size: clamp(28px, 6vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+    margin: 0 0 12px;
+  }
+
+  .lede {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 0 0 40px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--surface-line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 56px;
+  }
+  .contact-card-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 6px;
+  }
+  .contact-card a {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .contact-card a:hover, .contact-card a:focus-visible { color: var(--cyan); }
+  .contact-card a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+  .reply-note { font-size: 13px; color: var(--faint); }
+
+  section { margin-bottom: 44px; }
+
+  h2 {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 0 0 18px;
+  }
+
+  .qa { display: flex; flex-direction: column; gap: 22px; }
+  .qa dt {
+    font-weight: 650;
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+  .qa dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 58ch;
+  }
+  .qa dd code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    padding: 0.1em 0.45em;
+    border-radius: 5px;
+    color: var(--text);
+  }
+
+  footer {
+    border-top: 1px solid var(--surface-line);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+  footer code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--muted);
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <div class="brand-name">Resonance Drift</div>
+      <div class="brand-sub">Support</div>
+    </div>
+  </header>
+
+  <h1>Get help with Resonance Drift</h1>
+  <p class="lede">
+    A one-thumb rhythm arcade game — graze the tunnel walls to build a chain,
+    play the seed everyone else is playing today, or drift forever in Ghost.
+    If something isn't working right, start here.
+  </p>
+
+  <div class="contact-card">
+    <div>
+      <div class="contact-card-label">Email support</div>
+      <a href="mailto:n9879970008@gmail.com">n9879970008@gmail.com</a>
+    </div>
+    <div class="reply-note">Usually within a few days</div>
+  </div>
+
+  <section>
+    <h2>Common questions</h2>
+    <dl class="qa">
+      <dt>I don't hear any sound.</dt>
+      <dd>
+        Check your device's volume first, then open <code>Settings</code>
+        inside the game and make sure <code>Mute audio</code> is off and the
+        volume slider isn't at zero. Resonance Drift is built to keep playing
+        even with the Ring/Silent switch on, so you shouldn't need to change
+        that.
+      </dd>
+
+      <dt>What's the daily seed?</dt>
+      <dd>
+        Every player gets the exact same tunnel each day, generated from the
+        date. It resets at 00:00 UTC. Everyone is comparing runs on identical
+        ground — no advantage from difficulty settings or luck in the layout.
+      </dd>
+
+      <dt>What is Ghost mode?</dt>
+      <dd>
+        A run that never ends and never kills you. Touching a wall doesn't
+        crash the ship — it plays a note, and the pitch follows your position
+        as the tunnel moves. Pillars become percussion. The bar at the top is
+        <b>resonance</b>: it builds while you hold a line close to the wall
+        and slowly bleeds away when you don't, and each of the five dots
+        beneath it is another instrument entering the mix. There's no score
+        and nothing to lose — the only thing that grows is the music.
+      </dd>
+
+      <dt>How do I get all five layers in Ghost?</dt>
+      <dd>
+        Stay close to a wall and keep steering. Resonance only builds while
+        you're actively moving, and the tighter your line the faster it
+        climbs — riding right against the surface fills it in around 25
+        seconds, while hovering a ship's width away barely moves it. It also
+        drains a little even while you're grazing, so holding the top of the
+        meter takes a good line rather than one good moment.
+      </dd>
+
+      <dt>Can I change the music?</dt>
+      <dd>
+        Yes — <code>Settings → Music</code> has three: <b>Pulse</b> (driving
+        techno), <b>Neon</b> (half-time synthwave), and <b>Bloom</b> (ambient,
+        no drums). They switch instantly, even mid-run. Ghost uses Bloom by
+        default; once you pick one yourself, that choice is used everywhere.
+      </dd>
+
+      <dt>The vibration feels too strong, or I'd rather not have it.</dt>
+      <dd>
+        <code>Settings → Haptics</code> turns it off entirely. Grazing a wall
+        is meant to feel like a surface passing under your thumb, so it's
+        deliberately continuous rather than a single tap.
+      </dd>
+
+      <dt>Do I need an account?</dt>
+      <dd>
+        No. Progress, streaks, and best scores are saved on your device —
+        there's no sign-in and nothing is required to play.
+      </dd>
+
+      <dt>How do I remove my data?</dt>
+      <dd>
+        <code>Settings → Reset all progress</code> clears everything stored on
+        your device. This can't be undone.
+      </dd>
+
+      <dt>I bought Remove Ads but it's not showing on a new device.</dt>
+      <dd>
+        Open <code>Settings → Restore</code> while signed in to the same
+        Apple ID you purchased with.
+      </dd>
+
+      <dt>I found a bug, or a run felt unfair.</dt>
+      <dd>
+        Email the address above with your device model and, if you can, the
+        mode and the seed code shown at the top of the run — that's usually
+        enough to reproduce the exact tunnel you were on.
+      </dd>
+    </dl>
+  </section>
+
+  <footer>
+    <span><code>com.resonancedrift.game</code></span>
+    <span>iOS</span>
+  </footer>
+</div>

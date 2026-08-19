@@ -1,0 +1,248 @@
+<title>Resonance Drift Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --surface-line: #e4e7ef;
+    --text: #12141c;
+    --muted: #5b6272;
+    --faint: #9aa0b1;
+    --cyan: #0891a0;
+    --cyan-glow: rgba(8, 145, 160, 0.12);
+    --pink: #c22f92;
+    --code-bg: #eef0f6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #04050c;
+      --surface: #0a0b16;
+      --surface-line: rgba(238, 242, 255, 0.1);
+      --text: #eef2ff;
+      --muted: rgba(238, 242, 255, 0.62);
+      --faint: rgba(238, 242, 255, 0.4);
+      --cyan: #78f4ff;
+      --cyan-glow: rgba(120, 244, 255, 0.1);
+      --pink: #ff5cd8;
+      --code-bg: rgba(255, 255, 255, 0.06);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #04050c;
+    --surface: #0a0b16;
+    --surface-line: rgba(238, 242, 255, 0.1);
+    --text: #eef2ff;
+    --muted: rgba(238, 242, 255, 0.62);
+    --faint: rgba(238, 242, 255, 0.4);
+    --cyan: #78f4ff;
+    --cyan-glow: rgba(120, 244, 255, 0.1);
+    --pink: #ff5cd8;
+    --code-bg: rgba(255, 255, 255, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 72px 24px 96px; }
+
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+  .mark {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px;
+    background:
+      radial-gradient(circle at 62% 60%, #fff 0 14%, transparent 15%),
+      linear-gradient(160deg, var(--cyan), var(--pink) 130%);
+    box-shadow: 0 0 0 1px var(--surface-line), 0 6px 20px var(--cyan-glow);
+  }
+  .brand-name {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    font-weight: 800; font-size: 21px; letter-spacing: 0.01em;
+  }
+  .brand-sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+
+  h1 {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    font-size: clamp(26px, 6vw, 32px); font-weight: 800; letter-spacing: -0.01em;
+    line-height: 1.2; text-wrap: balance; margin: 0 0 10px;
+  }
+  .effective { font-size: 13px; color: var(--faint); margin: 0 0 40px; font-variant-numeric: tabular-nums; }
+
+  .lede {
+    font-size: 16px; color: var(--muted); max-width: 58ch; margin: 0 0 40px;
+    padding: 18px 20px; background: var(--surface); border: 1px solid var(--surface-line);
+    border-radius: 14px;
+  }
+  .lede b { color: var(--text); }
+
+  section { margin-bottom: 36px; max-width: 62ch; }
+  h2 {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--cyan); margin: 0 0 14px;
+  }
+  p { font-size: 15px; color: var(--text); margin: 0 0 12px; }
+  p.muted { color: var(--muted); }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  li b { font-weight: 650; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.45em;
+    border-radius: 5px; color: var(--text);
+  }
+  a { color: var(--cyan); }
+  a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 3px; }
+
+  .not-collected {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px;
+  }
+  .chip {
+    font-size: 13px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--surface-line); color: var(--muted);
+  }
+  .chip::before { content: "— "; color: var(--faint); }
+
+  .contact-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; background: var(--surface); border: 1px solid var(--surface-line);
+    border-radius: 16px; padding: 22px 24px; margin-top: 12px;
+  }
+  .contact-card-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 6px;
+  }
+  .contact-card a { font-size: 18px; font-weight: 650; text-decoration: none; color: var(--text); }
+  .contact-card a:hover { color: var(--cyan); }
+
+  footer {
+    border-top: 1px solid var(--surface-line); padding-top: 24px; margin-top: 48px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 13px; color: var(--faint);
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <div class="brand-name">Resonance Drift</div>
+      <div class="brand-sub">Privacy Policy</div>
+    </div>
+  </header>
+
+  <h1>What this game does and doesn't do with your data</h1>
+  <p class="effective">Effective August 17, 2026</p>
+
+  <p class="lede">
+    The short version: <b>there is no account, no sign-in, and we don't collect
+    your name, email, or any personal information.</b> Your progress lives on
+    your device. The only outside party involved is the ad network, and you
+    control what it can see.
+  </p>
+
+  <section>
+    <h2>What we don't collect</h2>
+    <div class="not-collected">
+      <span class="chip">Name or email</span>
+      <span class="chip">Account or sign-in</span>
+      <span class="chip">Contacts or photos</span>
+      <span class="chip">Location</span>
+      <span class="chip">Payment details</span>
+    </div>
+    <p class="muted">There's simply nowhere in the app that asks for any of this.</p>
+  </section>
+
+  <section>
+    <h2>What stays on your device</h2>
+    <p>
+      Your streak, best scores, Ghost session history, chosen music, settings,
+      and calibration are stored locally on your device only. We never see any
+      of it, and it never leaves your phone unless you choose to share a replay
+      card. <code>Settings → Reset all progress</code> erases it permanently,
+      any time.
+    </p>
+  </section>
+
+  <section>
+    <h2>The daily leaderboard</h2>
+    <p>
+      If you play the daily seed, your run may be submitted to our server so it
+      can be verified and ranked — this is what makes a shared leaderboard
+      trustworthy rather than just a list of typed-in numbers. What gets sent
+      is:
+    </p>
+    <ul>
+      <li>the seed and score for that run</li>
+      <li>the sequence of steering inputs, so the run can be replayed and confirmed server-side</li>
+    </ul>
+    <p>
+      No name, no device identifier, and no account is attached to this — a
+      submission is anonymous by construction, because there's no identity
+      system to attach it to.
+    </p>
+    <p class="muted">
+      <b>Endless and Ghost never send anything.</b> Neither is ranked, so
+      neither is submitted — a Ghost session in particular is recorded nowhere
+      but your own device.
+    </p>
+  </section>
+
+  <section>
+    <h2>Advertising</h2>
+    <p>
+      Resonance Drift shows ads through <b>Google AdMob</b>, primarily
+      rewarded videos you choose to watch. On iOS, the first time this matters
+      you'll see Apple's standard tracking permission prompt:
+    </p>
+    <ul>
+      <li><b>If you allow tracking</b> — you may see ads chosen using your advertising identifier, the same as most free apps.</li>
+      <li><b>If you decline</b> — you still see ads, just not personalized using that identifier. The game works exactly the same either way.</li>
+    </ul>
+    <p class="muted">
+      Google's own handling of ad data is described in the
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p class="muted">
+      Resonance Drift is not directed at children under 13, and we don't
+      knowingly collect information from them — there's nothing in the app to
+      collect in the first place.
+    </p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p class="muted">
+      If this ever changes — for example if an account system is added later —
+      this page will be updated and the date at the top will change. We won't
+      quietly expand what's collected without updating this notice.
+    </p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div class="contact-card">
+      <div>
+        <div class="contact-card-label">Contact</div>
+        <a href="mailto:n9879970008@gmail.com">n9879970008@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Resonance Drift</span>
+    <span><a href="https://nirmalvekariya.github.io/resonance-drift-support/index.html" target="_blank" rel="noopener">Support</a></span>
+  </footer>
+</div>
